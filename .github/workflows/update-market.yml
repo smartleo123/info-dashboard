@@ -1,0 +1,39 @@
+name: Update market data
+
+on:
+  schedule:
+    # Every 30 minutes during Taiwan (UTC+8) and US market hours, Mon-Fri (UTC).
+    - cron: "*/30 0-8,13-21 * * 1-5"
+    # One refresh after US close so the dashboard shows final numbers.
+    - cron: "30 21 * * 1-5"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths-ignore:
+      - "data/**"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-market
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch quotes
+        run: python3 scripts/update-market.py
+      - name: Commit if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add data/market.json
+          if git diff --cached --quiet; then
+            echo "market.json unchanged"
+          else
+            git commit -m "Update market data [skip ci]"
+            git push
+          fi
