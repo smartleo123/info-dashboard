@@ -1,0 +1,30 @@
+{
+  "updatedAt": "2027-01-01T11:36:17Z",
+  "source": "Yahoo Finance chart API via GitHub Actions",
+  "quotes": {
+    "taiex": {
+      "price": 38835.27,
+      "changePercent": -0.62,
+      "currency": "TWD",
+      "marketTime": 1798695195
+    },
+    "0050": {
+      "price": 90.9,
+      "changePercent": -0.66,
+      "currency": "TWD",
+      "marketTime": 1798695001
+    },
+    "vt": {
+      "price": 148.18,
+      "changePercent": -0.54,
+      "currency": "USD",
+      "marketTime": 1798750800
+    },
+    "usdtwd": {
+      "price": 33.114,
+      "changePercent": 0.33,
+      "currency": "TWD",
+      "marketTime": 1798759136
+    }
+  }
+}

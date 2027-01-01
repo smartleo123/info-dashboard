@@ -1,0 +1,87 @@
+* { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+html, body { height: 100%; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang TC", "Microsoft JhengHei", sans-serif;
+  color: #f4f7fb; overflow: hidden; background: #0b1220;
+}
+#bg {
+  position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+  background:
+    radial-gradient(ellipse 90% 55% at 78% -10%, rgba(255,183,120,.55), rgba(255,183,120,0) 60%),
+    radial-gradient(ellipse 70% 50% at 8% 108%, rgba(56,130,246,.45), rgba(56,130,246,0) 62%),
+    linear-gradient(165deg, #16283f 0%, #0e1a2e 42%, #0a1424 72%, #0d1b2c 100%);
+}
+#bg:after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 34%;
+  background:
+    linear-gradient(178deg, rgba(10,20,36,0) 0%, rgba(10,20,36,.55) 78%),
+    radial-gradient(ellipse 120% 100% at 18% 118%, rgba(23,48,74,.95) 0 46%, rgba(23,48,74,0) 47%),
+    radial-gradient(ellipse 120% 100% at 82% 122%, rgba(16,38,60,.95) 0 48%, rgba(16,38,60,0) 49%);
+}
+#dim {
+  position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: #000;
+  opacity: 0; pointer-events: none; -webkit-transition: opacity 1.2s ease; transition: opacity 1.2s ease; z-index: 5;
+}
+body.night #dim { opacity: .52; }
+#board {
+  position: relative; z-index: 2; height: 100%;
+  display: -webkit-box; display: -webkit-flex; display: flex;
+  padding: 3.2vmin 3.6vmin 5.2vmin;
+}
+.col { display: -webkit-box; display: -webkit-flex; display: flex; -webkit-box-orient: vertical; -webkit-flex-direction: column; flex-direction: column; min-height: 0; }
+.col-main { -webkit-box-flex: 1.55; -webkit-flex: 1.55; flex: 1.55; margin-right: 2.4vmin; }
+.col-side { -webkit-box-flex: 1; -webkit-flex: 1; flex: 1; }
+.card {
+  background: rgba(13, 24, 42, .58);
+  border: 1px solid rgba(255,255,255,.14);
+  border-radius: 22px;
+  -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+  box-shadow: 0 18px 44px rgba(0,0,0,.35);
+  padding: 2.6vmin 3vmin;
+}
+.clock-card { -webkit-box-flex: 1.15; -webkit-flex: 1.15; flex: 1.15; display: -webkit-box; display: -webkit-flex; display: flex; -webkit-box-orient: vertical; -webkit-flex-direction: column; flex-direction: column; -webkit-box-pack: center; -webkit-justify-content: center; justify-content: center; margin-bottom: 2.4vmin; }
+.weather-card { -webkit-box-flex: 1; -webkit-flex: 1; flex: 1; }
+.market-card { -webkit-box-flex: 1.35; -webkit-flex: 1.35; flex: 1.35; margin-bottom: 2.4vmin; }
+.cal-card { -webkit-box-flex: 1; -webkit-flex: 1; flex: 1; }
+.eyebrow { font-size: 2.1vmin; letter-spacing: .34em; color: #ffd9ae; margin-bottom: 1vmin; }
+#clock { font-size: 17.5vmin; line-height: 1.02; font-weight: 200; letter-spacing: .01em; font-variant-numeric: tabular-nums; }
+#dateLine { font-size: 3.4vmin; color: #dbe7f5; margin-top: 1.2vmin; }
+#wakeHint { font-size: 1.7vmin; color: rgba(219,231,245,.62); margin-top: 2vmin; }
+body.wake-on #wakeHint { color: #9fe8b1; }
+.card-head { display: -webkit-box; display: -webkit-flex; display: flex; -webkit-box-pack: justify; -webkit-justify-content: space-between; justify-content: space-between; -webkit-box-align: baseline; -webkit-align-items: baseline; align-items: baseline; font-size: 2.5vmin; font-weight: 600; margin-bottom: 1.8vmin; }
+.src { font-size: 1.6vmin; font-weight: 400; color: rgba(219,231,245,.66); }
+.weather-main { display: -webkit-box; display: -webkit-flex; display: flex; -webkit-box-align: center; -webkit-align-items: center; align-items: center; }
+#weatherIcon { font-size: 9vmin; line-height: 1; margin-right: 3vmin; color: #ffd9ae; }
+#weatherTemp { font-size: 8.6vmin; font-weight: 200; line-height: 1.05; font-variant-numeric: tabular-nums; }
+#weatherDesc { font-size: 2.7vmin; color: #dbe7f5; }
+.weather-stats { margin-left: auto; font-size: 2.3vmin; line-height: 1.75; color: rgba(219,231,245,.82); text-align: right; }
+.weather-stats b { color: #fff; font-variant-numeric: tabular-nums; }
+.hourly { display: -webkit-box; display: -webkit-flex; display: flex; margin-top: 2.2vmin; border-top: 1px solid rgba(255,255,255,.12); padding-top: 1.8vmin; }
+.hour { -webkit-box-flex: 1; -webkit-flex: 1; flex: 1; text-align: center; font-size: 2vmin; color: rgba(219,231,245,.78); line-height: 1.65; }
+.hour .h-temp { font-size: 2.6vmin; color: #fff; font-variant-numeric: tabular-nums; }
+.hour .h-rain { color: #8fc7ff; font-variant-numeric: tabular-nums; }
+.market-row { display: -webkit-box; display: -webkit-flex; display: flex; -webkit-box-align: baseline; -webkit-align-items: baseline; align-items: baseline; padding: 1.35vmin 0; border-bottom: 1px solid rgba(255,255,255,.09); }
+.market-row:last-child { border-bottom: none; }
+.m-name { font-size: 2.6vmin; width: 34%; }
+.m-name small { display: block; font-size: 1.6vmin; color: rgba(219,231,245,.6); margin-top: .3vmin; }
+.m-price { font-size: 3.6vmin; font-weight: 300; margin-left: auto; font-variant-numeric: tabular-nums; }
+.m-change { font-size: 2.3vmin; width: 27%; text-align: right; font-variant-numeric: tabular-nums; }
+.up { color: #ff7a72; } .down { color: #4ade80; } .flat { color: rgba(219,231,245,.7); }
+.market-note { font-size: 1.6vmin; color: rgba(219,231,245,.58); margin-top: 1.6vmin; line-height: 1.5; }
+#calendar { display: -webkit-box; display: -webkit-flex; display: flex; -webkit-flex-wrap: wrap; flex-wrap: wrap; }
+#calendar .dow, #calendar .day { width: 14.2857%; text-align: center; padding: .72vmin 0; font-size: 2.2vmin; font-variant-numeric: tabular-nums; }
+#calendar .dow { color: rgba(219,231,245,.62); font-size: 1.9vmin; }
+#calendar .day { color: #e8f0fa; border-radius: 999px; }
+#calendar .day.other { color: rgba(219,231,245,.3); }
+#calendar .day.today { background: #ffb86b; color: #221607; font-weight: 700; }
+#footer {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 3;
+  padding: 1.2vmin 3.6vmin; font-size: 1.55vmin; color: rgba(219,231,245,.55);
+}
+@media (orientation: portrait) {
+  body { overflow: auto; }
+  #board { -webkit-box-orient: vertical; -webkit-flex-direction: column; flex-direction: column; height: auto; min-height: 100%; }
+  .col-main { margin-right: 0; margin-bottom: 2.4vmin; }
+  #clock { font-size: 24vmin; }
+  .weather-stats { display: none; }
+}

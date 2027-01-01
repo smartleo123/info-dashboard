@@ -1,0 +1,1 @@
+{"background_color":"#0b1220","description":"時鐘、新竹天氣、市場行情與月曆資訊看板","display":"standalone","icons":[{"purpose":"any","sizes":"any","src":"icon.svg","type":"image/svg+xml"}],"lang":"zh-Hant","name":"資訊看板","orientation":"landscape","scope":"./","short_name":"看板","start_url":"./index.html","theme_color":"#0b1220"}

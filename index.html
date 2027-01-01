@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<title>資訊看板</title>
+<meta name="theme-color" content="#0b1220">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="資訊看板">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon.svg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="bg"></div>
+<div id="dim"></div>
+<main id="board">
+  <section class="col col-main">
+    <div class="card clock-card">
+      <div class="eyebrow">臺灣時間 · 新竹</div>
+      <div id="clock">--:--</div>
+      <div id="dateLine">載入中…</div>
+      <div id="wakeHint">點一下畫面可嘗試保持長亮（新版 iPadOS 支援）</div>
+    </div>
+    <div class="card weather-card">
+      <div class="card-head"><span>新竹天氣</span><span class="src" id="weatherUpdated"></span></div>
+      <div class="weather-main">
+        <div id="weatherIcon">◌</div>
+        <div>
+          <div id="weatherTemp">--°</div>
+          <div id="weatherDesc">載入中…</div>
+        </div>
+        <div class="weather-stats">
+          <div>體感 <b id="feelsLike">--°</b></div>
+          <div>降雨 <b id="rainProb">--%</b></div>
+          <div>濕度 <b id="humidity">--%</b></div>
+          <div>風速 <b id="wind">--</b></div>
+        </div>
+      </div>
+      <div id="hourly" class="hourly"></div>
+    </div>
+  </section>
+  <section class="col col-side">
+    <div class="card market-card">
+      <div class="card-head"><span>市場行情</span><span class="src" id="marketUpdated"></span></div>
+      <div id="marketList"></div>
+      <div class="market-note">台股／美股由 GitHub Actions 定時更新；BTC 即時更新。紅漲綠跌。</div>
+    </div>
+    <div class="card cal-card">
+      <div class="card-head"><span id="calTitle">月曆</span><span class="src" id="calToday"></span></div>
+      <div id="calendar"></div>
+    </div>
+  </section>
+</main>
+<footer id="footer">天氣：Open-Meteo · BTC：Binance 公開行情 · 股市：Yahoo Finance（經 GitHub Actions 轉存）</footer>
+<script src="app.js"></script>
+</body>
+</html>
